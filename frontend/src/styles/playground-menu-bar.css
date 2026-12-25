@@ -1,0 +1,264 @@
+/**
+ * Playground 顶部菜单栏
+ */
+.playground-menu-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: var(--playground-menu-h, 36px);
+  min-height: var(--playground-menu-h, 36px);
+  box-sizing: border-box;
+  padding: 0 8px;
+  background: rgba(15, 23, 42, 0.94);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(6px);
+  pointer-events: auto;
+  user-select: none;
+}
+
+.playground-menu-bar-spacer {
+  flex: 1;
+}
+
+.playground-menu-item,
+.playground-menu-user-wrap {
+  position: relative;
+}
+
+.playground-menu-btn {
+  padding: 5px 12px;
+  border: none;
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: transparent;
+  background-image: linear-gradient(
+      125deg,
+      transparent 0%,
+      rgba(56, 189, 248, 0.12) 44%,
+      rgba(148, 163, 184, 0.14) 54%,
+      transparent 80%
+    ),
+    linear-gradient(transparent, transparent);
+  background-size: 260% 260%, 100% 100%;
+  background-position: 100% 50%, center;
+  background-repeat: no-repeat;
+  color: #e2e8f0;
+  font-size: 13px;
+  cursor: pointer;
+  transition:
+    color 0.28s ease,
+    background-position 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease;
+}
+
+.playground-menu-btn:hover,
+.playground-menu-item.is-open .playground-menu-btn {
+  color: #f8fafc;
+  background-position: 0% 50%, center;
+  box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.15);
+}
+
+/* 下拉容器：padding-top 桥接按钮与菜单间隙，避免 mouseleave 误触 */
+.playground-menu-dropdown,
+.playground-menu-user-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  left: auto;
+  padding-top: 4px;
+  z-index: 20;
+}
+
+.playground-menu-item .playground-menu-dropdown {
+  left: 0;
+  right: auto;
+}
+
+.playground-menu-dropdown-panel {
+  min-width: 168px;
+  padding: 4px;
+  background: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.35);
+}
+
+.playground-menu-user-panel {
+  min-width: 120px;
+}
+
+.playground-menu-dropdown-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  padding: 8px 10px;
+  min-height: 34px;
+  border: none;
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: #1e293b;
+  background-image: linear-gradient(
+      125deg,
+      transparent 0%,
+      rgba(56, 189, 248, 0.12) 42%,
+      rgba(148, 163, 184, 0.14) 52%,
+      transparent 78%
+    ),
+    linear-gradient(#1e293b, #1e293b);
+  background-size: 260% 260%, 100% 100%;
+  background-position: 100% 50%, center;
+  background-repeat: no-repeat;
+  color: #cbd5e1;
+  font-size: 13px;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition:
+    color 0.28s ease,
+    background-position 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.28s ease;
+}
+
+.playground-menu-dropdown-item + .playground-menu-dropdown-item,
+.playground-menu-dropdown-divider + .playground-menu-dropdown-item {
+  margin-top: 4px;
+}
+
+.playground-menu-dropdown-item:hover {
+  color: #f8fafc;
+  background-position: 0% 50%, center;
+  box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.15);
+}
+
+.playground-menu-dropdown-item.is-danger {
+  color: #fca5a5;
+}
+
+.playground-menu-dropdown-item.is-danger:hover {
+  color: #fecaca;
+  box-shadow: inset 0 0 0 1px rgba(248, 113, 113, 0.25);
+}
+
+.playground-menu-dropdown-item.is-on {
+  color: #7dd3fc;
+  box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.35);
+  background-image: linear-gradient(
+      125deg,
+      rgba(56, 189, 248, 0.06) 0%,
+      rgba(56, 189, 248, 0.14) 50%,
+      rgba(125, 211, 252, 0.08) 100%
+    ),
+    linear-gradient(#1e293b, #1e293b);
+  background-size: 100% 100%, 100% 100%;
+  background-position: center, center;
+}
+
+.playground-menu-dropdown-divider {
+  height: 1px;
+  margin: 4px 6px;
+  background: rgba(148, 163, 184, 0.25);
+}
+
+/* 用户名黄色胶囊 */
+.playground-menu-user-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 200px;
+  padding: 4px 12px;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  background-color: #e8b923;
+  background-image: linear-gradient(
+      135deg,
+      #f5d04a 0%,
+      #e8b923 48%,
+      #d4a017 100%
+    );
+  color: #422006;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.4) inset,
+    0 2px 6px rgba(180, 130, 10, 0.28);
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s ease,
+    filter 0.22s ease;
+}
+
+.playground-menu-user-wrap.is-open .playground-menu-user-pill,
+.playground-menu-user-pill:hover {
+  filter: brightness(1.03);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.48) inset,
+    0 3px 10px rgba(180, 130, 10, 0.36);
+}
+
+.playground-menu-user-pill:active {
+  transform: scale(0.98);
+}
+
+.playground-menu-user-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.playground-menu-admin-badge {
+  flex-shrink: 0;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(66, 32, 6, 0.12);
+  color: #5c3d0a;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* 下拉菜单进出场 */
+.playground-menu-dropdown-enter-active,
+.playground-menu-dropdown-leave-active {
+  transition:
+    opacity 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.playground-menu-dropdown-enter-from,
+.playground-menu-dropdown-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+.playground-menu-dropdown-enter-to,
+.playground-menu-dropdown-leave-from {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 768px) {
+  .playground-menu-bar {
+    padding: 0 4px;
+    gap: 0;
+  }
+
+  .playground-menu-btn {
+    padding: 5px 8px;
+    font-size: 12px;
+  }
+
+  .playground-menu-user-pill {
+    max-width: 120px;
+    padding: 4px 10px;
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,579 @@
+/* 桦树林画布门户首页样式 */
+
+.portal-page {
+  min-height: 100vh;
+  background: #f8fafc;
+  color: #1f2937;
+}
+
+/* ── 导航栏 ── */
+.portal-page .navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+  box-shadow: 0 2px 12px rgba(15, 23, 42, 0.05);
+  z-index: 1000;
+}
+
+.portal-page .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #111827;
+}
+
+.portal-page .brand-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #2d6a4f 0%, #40916c 55%, #74c69d 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.portal-page .nav-center {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.portal-page .login-nav-btn {
+  height: 36px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 999px;
+  background: #2563eb;
+  color: #ffffff;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.portal-page .login-nav-btn:hover {
+  background: #1d4ed8;
+  transform: translateY(-1px);
+}
+
+.portal-page .nav-links {
+  display: flex;
+  gap: 18px;
+  font-size: 14px;
+  color: #4b5563;
+  align-items: center;
+}
+
+.portal-page .nav-link-btn {
+  border: none;
+  background: transparent;
+  color: #4b5563;
+  font-size: 14px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.portal-page .nav-link-btn:hover {
+  color: #1f2937;
+}
+
+.portal-page .make-btn {
+  color: #2563eb;
+  font-weight: 600;
+}
+
+.portal-page .make-btn:hover {
+  color: #1d4ed8;
+}
+
+/* ── Hero ── */
+.portal-hero {
+  position: relative;
+  padding: 140px 24px 80px;
+  overflow: hidden;
+  background: linear-gradient(145deg, #0f172a 0%, #1e1b4b 42%, #312e81 100%);
+  color: #f8fafc;
+}
+
+.portal-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 50% at 80% 20%, rgba(129, 140, 248, 0.25) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 40% at 10% 80%, rgba(45, 106, 79, 0.3) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.portal-hero-inner {
+  position: relative;
+  max-width: 760px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.portal-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 13px;
+  color: #c7d2fe;
+  margin-bottom: 20px;
+}
+
+.portal-hero-badge svg {
+  width: 18px;
+  height: 18px;
+}
+
+.portal-hero-title {
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 18px;
+  letter-spacing: -0.02em;
+}
+
+.portal-hero-title em {
+  font-style: normal;
+  background: linear-gradient(90deg, #74c69d, #67e8f9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.portal-hero-desc {
+  font-size: 17px;
+  line-height: 1.7;
+  color: #cbd5e1;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.portal-btn-primary {
+  height: 46px;
+  padding: 0 28px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #2563eb, #4f46e5);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(79, 70, 229, 0.4);
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+
+.portal-btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(79, 70, 229, 0.5);
+}
+
+/* ── 通用区块 ── */
+.portal-section {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 72px 24px;
+}
+
+.portal-section-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.portal-section-tag {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: #2563eb;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.portal-section-title {
+  font-size: clamp(26px, 4vw, 34px);
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 12px;
+}
+
+.portal-section-desc {
+  font-size: 16px;
+  color: #64748b;
+  max-width: 640px;
+  margin: 0 auto;
+  line-height: 1.65;
+}
+
+/* ── 作品展示 ── */
+.portal-gallery {
+  background: #ffffff;
+}
+
+.portal-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.portal-gallery-card {
+  border-radius: 14px;
+  overflow: hidden;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.portal-gallery-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.1);
+}
+
+.portal-gallery-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.portal-gallery-info {
+  padding: 18px 20px;
+}
+
+.portal-gallery-info h3 {
+  font-size: 17px;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 6px;
+}
+
+.portal-gallery-info p {
+  font-size: 14px;
+  color: #64748b;
+  line-height: 1.55;
+}
+
+.portal-gallery-tag {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: #f0fdf4;
+  color: #15803d;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* ── Babylon 特性 ── */
+.portal-babylon {
+  background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
+}
+
+.portal-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.portal-feature-card {
+  padding: 28px 24px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.portal-feature-card:hover {
+  border-color: #c7d2fe;
+  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.08);
+}
+
+.portal-feature-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  font-size: 22px;
+}
+
+.portal-feature-icon--purple {
+  background: #ede9fe;
+}
+
+.portal-feature-icon--blue {
+  background: #dbeafe;
+}
+
+.portal-feature-icon--green {
+  background: #d1fae5;
+}
+
+.portal-feature-icon--amber {
+  background: #fef3c7;
+}
+
+.portal-feature-icon--rose {
+  background: #ffe4e6;
+}
+
+.portal-feature-icon--cyan {
+  background: #cffafe;
+}
+
+.portal-feature-card h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #111827;
+  margin-bottom: 8px;
+}
+
+.portal-feature-card p {
+  font-size: 14px;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.portal-babylon-footnote {
+  margin-top: 36px;
+  text-align: center;
+  font-size: 14px;
+  color: #94a3b8;
+}
+
+.portal-babylon-footnote a {
+  color: #4f46e5;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.portal-babylon-footnote a:hover {
+  text-decoration: underline;
+}
+
+/* ── 项目优势 ── */
+.portal-advantages {
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+.portal-advantages .portal-section-tag {
+  background: rgba(45, 106, 79, 0.3);
+  color: #86efac;
+}
+
+.portal-advantages .portal-section-title {
+  color: #f8fafc;
+}
+
+.portal-advantages .portal-section-desc {
+  color: #94a3b8;
+}
+
+.portal-adv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.portal-adv-card {
+  display: flex;
+  gap: 16px;
+  padding: 24px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: background 0.2s ease;
+}
+
+.portal-adv-card:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.portal-adv-num {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #2d6a4f, #40916c);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.portal-adv-card h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #f1f5f9;
+  margin-bottom: 6px;
+}
+
+.portal-adv-card p {
+  font-size: 14px;
+  color: #94a3b8;
+  line-height: 1.6;
+}
+
+/* ── CTA ── */
+.portal-cta {
+  text-align: center;
+  padding: 80px 24px;
+  background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
+}
+
+.portal-cta h2 {
+  font-size: clamp(24px, 4vw, 32px);
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 14px;
+}
+
+.portal-cta p {
+  font-size: 16px;
+  color: #64748b;
+  margin-bottom: 28px;
+}
+
+/* ── 页脚 ── */
+.portal-footer {
+  padding: 32px 24px;
+  text-align: center;
+  background: #0f172a;
+  color: #64748b;
+  font-size: 13px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.portal-footer strong {
+  color: #94a3b8;
+}
+
+/* ── 确认弹窗（与 playground 退出登录弹窗风格一致） ── */
+.portal-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(2px);
+}
+
+.portal-dialog {
+  width: min(360px, calc(100vw - 32px));
+  padding: 20px 22px 18px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #0f172a;
+  color: #e2e8f0;
+  box-shadow:
+    -4px 0 12px rgba(15, 23, 42, 0.35),
+    0 18px 48px rgba(0, 0, 0, 0.4);
+}
+
+.portal-dialog-title {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+.portal-dialog-desc {
+  margin: 0 0 16px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #94a3b8;
+}
+
+.portal-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.portal-dialog-btn {
+  min-width: 72px;
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  background: #1e293b;
+  color: #e2e8f0;
+  font-size: 14px;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.portal-dialog-btn:hover {
+  color: #f8fafc;
+  box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.2);
+}
+
+.portal-dialog-btn-danger {
+  border-color: rgba(248, 113, 113, 0.45);
+  background: rgba(127, 29, 29, 0.55);
+  color: #fecaca;
+}
+
+.portal-dialog-btn-danger:hover {
+  background: rgba(153, 27, 27, 0.75);
+  border-color: rgba(248, 113, 113, 0.65);
+  color: #fff;
+  box-shadow: inset 0 0 0 1px rgba(248, 113, 113, 0.25);
+}
+
+/* ── 响应式 ── */
+@media (max-width: 960px) {
+  .portal-feature-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .portal-adv-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .portal-page .nav-links span {
+    display: none;
+  }
+
+  .portal-gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .portal-feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .portal-hero {
+    padding-top: 120px;
+  }
+}
