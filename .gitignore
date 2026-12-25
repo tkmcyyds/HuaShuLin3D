@@ -44,3 +44,9 @@ hslproject/
 HELP.md
 fixing.md
 improving.md
+
+### 超过 1MB 的图片不上传 ###
+frontend/public/showcase/showcase-1.png
+frontend/public/showcase/showcase-3.png
+frontend/public/showcase/showcase-4.png
+frontend/public/textures/stone.jpg

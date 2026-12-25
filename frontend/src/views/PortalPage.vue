@@ -77,7 +77,7 @@
           :key="item.title"
           class="portal-gallery-card"
         >
-          <img :src="item.image" :alt="item.title" />
+          <img v-if="item.image" :src="item.image" :alt="item.title" />
           <div class="portal-gallery-info">
             <h3>{{ item.title }}</h3>
             <p>{{ item.desc }}</p>
@@ -229,7 +229,7 @@ export default {
           title: "简单几何体",
           desc: "立方体、球体、圆锥与平面等基础图元，配合材质染色与实时阴影，是三维创作的起点。",
           tag: "入门建模",
-          image: "/showcase/showcase-1.png"
+          image: ""
         },
         {
           title: "基本物体",
@@ -241,13 +241,13 @@ export default {
           title: "复杂场景",
           desc: "多物体组合、纹理地面与景深效果，展现场景中大量实例与真实材质的综合渲染能力。",
           tag: "场景搭建",
-          image: "/showcase/showcase-3.jpg"
+          image: ""
         },
         {
           title: "终极渲染",
           desc: "风化石材 PBR 特写，环境光遮蔽与高精度法线贴图，导出品质媲美离线渲染器。",
           tag: "高质量导出",
-          image: "/showcase/showcase-4.jpg"
+          image: ""
         }
       ],
       babylonFeatures: [
